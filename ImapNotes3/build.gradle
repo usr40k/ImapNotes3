@@ -22,7 +22,6 @@ android {
         minSdkVersion 16
         multiDexEnabled true
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
-        signingConfig signingConfigs.release
         buildConfigField 'String', 'APPLICATION_NAME', '"ImapNotes3"'
     }
     buildTypes {
@@ -46,7 +45,6 @@ android {
 
         }
         debug {
-            signingConfig signingConfigs.release
             debuggable true
         }
     }
@@ -88,6 +86,8 @@ android {
     lint {
         checkOnly 'NewApi'
         abortOnError true
+        textReport true
+        textOutput file('lint.txt')
     }
 }
 

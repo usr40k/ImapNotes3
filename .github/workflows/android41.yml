@@ -31,7 +31,7 @@ jobs:
           name: ImapNotes3-android41
           path: ImapNotes3/build/outputs/apk/debug/*.apk
       - name: Check for calls newer than API 16
-        run: ./gradlew lintDebug
+        run: ./gradlew lintDebug || { cat ImapNotes3/lint.txt; exit 1; }
       - if: always()
         uses: actions/upload-artifact@v4
         with:
