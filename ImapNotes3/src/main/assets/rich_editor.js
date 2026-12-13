@@ -696,9 +696,9 @@ RE.restorerange = function() {
 RE.insertTable = function(width, height) {
     var table = document.createElement("table");
     for (let i = 0; i < height; i++) {
-        var row = table.insertRow();
+        var row = table.insertRow(-1);
         for (let j = 0; j < width; j++) {
-            var cell = row.insertCell();
+            var cell = row.insertCell(-1);
         }
     }
     RE._insertHTML(table.outerHTML);
@@ -940,7 +940,9 @@ RE.editor.addEventListener("click", RE.enabledEditingItems);
 RE.editor.addEventListener("keydown", function(e) {
 let isList=document.queryCommandState('insertOrderedList') || document.queryCommandState('insertUnorderedList');
  if(e.keyCode===13 && !isList){ //enter && shift
-   document.execCommand('insertLineBreak');
-   e.preventDefault(); //Prevent default browser behavior
+   // old WebKit has no insertLineBreak: keep its default behaviour there
+   if (document.execCommand('insertLineBreak')) {
+     e.preventDefault(); //Prevent default browser behavior
+   }
    }
 });

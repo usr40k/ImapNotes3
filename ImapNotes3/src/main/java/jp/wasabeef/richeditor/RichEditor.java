@@ -7,14 +7,15 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
+import android.os.Build;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.inputmethod.InputMethodManager;
+import android.webkit.JsPromptResult;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
-import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
@@ -61,6 +62,8 @@ public class RichEditor extends WebView implements ValueCallback<String> {
     BOLD, ITALIC, SUBSCRIPT, SUPERSCRIPT, STRIKETHROUGH, UNDERLINE, H1, H2, H3, H4, H5, H6, HTML, HR, ORDEREDLIST, UNORDEREDLIST, JUSTIFYCENTER, JUSTIFYFULL, JUSTIFYLEFT, JUSTIFYRIGHT
   }
 
+  private static final String VALUE_PROMPT = "richeditor-value";
+
   private final AtomicBoolean mEvaluateFinished = new AtomicBoolean(false);
 
 
@@ -75,7 +78,8 @@ public class RichEditor extends WebView implements ValueCallback<String> {
     if (hasWindowFocus) {
       requestFocus();
       post(() -> {
-        InputMethodManager imm = getContext().getSystemService(InputMethodManager.class);
+        InputMethodManager imm = (InputMethodManager)
+            getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
         imm.showSoftInput(this, 0);
       });
     }
@@ -179,7 +183,20 @@ public class RichEditor extends WebView implements ValueCallback<String> {
     setVerticalScrollBarEnabled(false);
     setHorizontalScrollBarEnabled(false);
     getSettings().setJavaScriptEnabled(true);
-    setWebChromeClient(new WebChromeClient());
+    setWebChromeClient(new WebChromeClient() {
+      // Before API 19 there is no evaluateJavascript, so values come back through prompt().
+      // addJavascriptInterface is avoided: before API 17 it lets page scripts run Java code.
+      @Override
+      public boolean onJsPrompt(WebView view, String url, String message, String defaultValue,
+                                JsPromptResult result) {
+        if (!VALUE_PROMPT.equals(message)) {
+          return false;
+        }
+        result.confirm("");
+        deliver(decode(defaultValue));
+        return true;
+      }
+    });
     setWebViewClient(createWebviewClient());
     loadUrl(SETUP_HTML);
 
@@ -236,13 +253,7 @@ public class RichEditor extends WebView implements ValueCallback<String> {
    * @param value The value.
    */
   @Override public void onReceiveValue(String value) {
-
-    String unescaped= null;
-    try {
-      unescaped = URLDecoder.decode(value, "UTF-8");
-    } catch (UnsupportedEncodingException e) {
-      Log.e("RichEditor","onReceiveValue:", e);
-    }
+    String unescaped = decode(value);
     if (!"null".equals(unescaped)) {
 
       unescaped = unescaped.substring(1, unescaped.length() - 1)  // remove wrapping quotes
@@ -250,9 +261,20 @@ public class RichEditor extends WebView implements ValueCallback<String> {
         .replace("\\\"", "\"")        // unescape \" -> "
         .replace("\\u003C", "<");    // unescape \u003c" -> <
     }
+    deliver(unescaped);
+  }
 
+  private static String decode(String value) {
+    try {
+      return URLDecoder.decode(value, "UTF-8");
+    } catch (UnsupportedEncodingException e) {
+      throw new AssertionError(e);
+    }
+  }
+
+  private void deliver(String value) {
     if (mJSDataListener != null) {
-      mJSDataListener.onDataReceived(unescaped);
+      mJSDataListener.onDataReceived(value);
     }
   }
   
@@ -318,7 +340,11 @@ public class RichEditor extends WebView implements ValueCallback<String> {
   }
 
   private void load(String trigger) {
-    evaluateJavascript(trigger, null);
+    if (Build.VERSION.SDK_INT >= 19) {
+      evaluateJavascript(trigger, null);
+    } else {
+      loadUrl(trigger.startsWith("javascript:") ? trigger : "javascript:" + trigger);
+    }
   }
 
 
@@ -374,7 +400,11 @@ public class RichEditor extends WebView implements ValueCallback<String> {
     mEvaluateFinished.set(false);
 
     // Execute the specified JavaScript command and set the evaluation flag
-    evaluateJavascript(cmdJS, this);
+    if (Build.VERSION.SDK_INT >= 19) {
+      evaluateJavascript(cmdJS, this);
+    } else {
+      loadUrl("javascript:void(prompt('" + VALUE_PROMPT + "', String(" + cmdJS + ")))");
+    }
 
     // Return true to indicate that the JavaScript command was successfully requested
     return true;
@@ -1166,9 +1196,10 @@ public class RichEditor extends WebView implements ValueCallback<String> {
      * @return
      */
 
+    // The String overload is the one API 16-23 calls, and newer versions fall back to it.
+    @SuppressWarnings("deprecation")
     @Override
-    public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-      final String url = request.getUrl().toString();
+    public boolean shouldOverrideUrlLoading(WebView view, String url) {
       String decode = Uri.decode(url);
       String list=decode.substring(decode.indexOf("?")+1);
       if (decode.startsWith(CALLBACK_SCHEME)) {
@@ -1181,7 +1212,7 @@ public class RichEditor extends WebView implements ValueCallback<String> {
         callback_click(list);
         return true;
       }
-      return super.shouldOverrideUrlLoading(view, request);
+      return super.shouldOverrideUrlLoading(view, url);
     }
   }
 }
