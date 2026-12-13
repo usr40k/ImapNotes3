@@ -21,6 +21,7 @@ android {
         targetSdkVersion 35
         minSdkVersion 16
         multiDexEnabled true
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
         signingConfig signingConfigs.release
         buildConfigField 'String', 'APPLICATION_NAME', '"ImapNotes3"'
     }
@@ -84,9 +85,10 @@ android {
         includeInBundle = false
     }
 
-    //lint {
-    //    baseline = file("lint-baseline.xml")
-    //}
+    lint {
+        checkOnly 'NewApi'
+        abortOnError true
+    }
 }
 
 dependencies {
@@ -104,6 +106,9 @@ dependencies {
     implementation 'org.jetbrains:annotations:26.1.0'
     implementation 'org.jsoup:jsoup:1.15.4'
     implementation 'io.github.eltos:simpledialogfragments:3.8.4'
+    androidTestImplementation 'androidx.test:runner:1.5.2'
+    androidTestImplementation 'androidx.test:rules:1.5.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
 }
 
 // ToDo
