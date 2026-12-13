@@ -24,7 +24,6 @@ package de.niendo.ImapNotes3;
 import androidx.core.content.ContextCompat;
 import static android.os.Environment.DIRECTORY_DOCUMENTS;
 
-import android.app.Application;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -35,14 +34,17 @@ import android.util.Log;
 import android.view.View;
 
 import androidx.annotation.StringRes;
+import androidx.multidex.MultiDexApplication;
 
 import com.google.android.material.snackbar.BaseTransientBottomBar;
 import com.google.android.material.snackbar.Snackbar;
 
+import de.niendo.ImapNotes3.Miscs.Tls;
+
 import java.io.BufferedInputStream;
 import java.io.File;
 
-public class ImapNotes3 extends Application {
+public class ImapNotes3 extends MultiDexApplication {
     private static final String TAG = "IN_ImapNotes3";
     private static Context mContext;
     private static View mContent;
@@ -73,6 +75,7 @@ public class ImapNotes3 extends Application {
     public void onCreate() {
         super.onCreate();
         mContext = getApplicationContext();
+        Tls.install(this);
     }
 
     private final Thread.UncaughtExceptionHandler defaultUEH;

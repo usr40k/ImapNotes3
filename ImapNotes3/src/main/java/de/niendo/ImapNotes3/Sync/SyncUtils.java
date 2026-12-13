@@ -40,6 +40,7 @@ import de.niendo.ImapNotes3.ImapNotes3;
 import de.niendo.ImapNotes3.ListActivity;
 import de.niendo.ImapNotes3.Miscs.HtmlNote;
 import de.niendo.ImapNotes3.Miscs.ImapNotesResult;
+import de.niendo.ImapNotes3.Miscs.Tls;
 
 import com.sun.mail.imap.AppendUID;
 import com.sun.mail.imap.IMAPFolder;
@@ -278,8 +279,12 @@ public class SyncUtils {
                 props.put("mail.imap.starttls.enable", "true");
             }
         } else if (security != Security.None) {
+            if (Tls.trustManagers() != null) {
+                sf.setTrustManagers(Tls.trustManagers());
+            }
             props.put(String.format("mail.%s.ssl.checkserveridentity", proto), "true");
             if (proto.equals("imap")) {
+                props.put("mail.imap.ssl.socketFactory", sf);
                 props.put("mail.imap.starttls.enable", "true");
             }
         }
