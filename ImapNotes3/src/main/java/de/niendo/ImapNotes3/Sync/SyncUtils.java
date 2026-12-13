@@ -53,7 +53,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.nio.charset.StandardCharsets;
+import java.nio.charset.Charset;
 import java.security.GeneralSecurityException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -404,7 +404,7 @@ public class SyncUtils {
         try {
             String[] rawvalue = notesMessage.getHeader("Subject");
             if (rawvalue != null && rawvalue[0] != null && (!(rawvalue[0].contains("=?utf")))) {
-                title = new String(title.getBytes(StandardCharsets.ISO_8859_1));
+                title = new String(title.getBytes(Charset.forName("ISO-8859-1")));
             }
         } catch (Exception e) {
             Log.e(TAG, "subject2title failed", e);

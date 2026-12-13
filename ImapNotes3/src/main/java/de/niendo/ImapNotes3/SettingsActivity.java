@@ -19,6 +19,7 @@
 
 package de.niendo.ImapNotes3;
 
+import androidx.core.content.ContextCompat;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -82,7 +83,7 @@ public class SettingsActivity extends AppCompatActivity {
                 SimpleColorDialog.build()
                         .colors(getContext(), pallet)
                         .title(getString(R.string.selectBgColor))
-                        .colorPreset(ImapNotes3.loadPreferenceColor(DLG_PREF_EDITOR_BG_COLOR, getResources().getColor(R.color.EditorBgColorDefault)))
+                        .colorPreset(ImapNotes3.loadPreferenceColor(DLG_PREF_EDITOR_BG_COLOR, ContextCompat.getColor(requireContext(), R.color.EditorBgColorDefault)))
                         .setupColorWheelAlpha(false)
                         .allowCustom(true)
                         .neg(R.string.cancel)
@@ -98,7 +99,7 @@ public class SettingsActivity extends AppCompatActivity {
                 SimpleColorDialog.build()
                         .colors(getContext(), pallet)
                         .title(getString(R.string.selectTextColor))
-                        .colorPreset(ImapNotes3.loadPreferenceColor(DLG_PREF_EDITOR_TXT_COLOR, getResources().getColor(R.color.EditorTxtColor)))
+                        .colorPreset(ImapNotes3.loadPreferenceColor(DLG_PREF_EDITOR_TXT_COLOR, ContextCompat.getColor(requireContext(), R.color.EditorTxtColor)))
                         .setupColorWheelAlpha(false)
                         .allowCustom(true)
                         .neg(R.string.cancel)
@@ -179,7 +180,7 @@ public class SettingsActivity extends AppCompatActivity {
                         ImapNotes3.savePreferenceColor(DLG_PREF_EDITOR_BG_COLOR, extras.getInt(SimpleColorDialog.COLOR));
                     }
                     if (which == BUTTON_NEUTRAL) {
-                        ImapNotes3.savePreferenceColor(DLG_PREF_EDITOR_BG_COLOR, getResources().getColor(R.color.EditorBgColorDefault));
+                        ImapNotes3.savePreferenceColor(DLG_PREF_EDITOR_BG_COLOR, ContextCompat.getColor(requireContext(), R.color.EditorBgColorDefault));
                     }
                     return true;
                 }
@@ -188,7 +189,7 @@ public class SettingsActivity extends AppCompatActivity {
                         ImapNotes3.savePreferenceColor(DLG_PREF_EDITOR_TXT_COLOR, extras.getInt(SimpleColorDialog.COLOR));
                     }
                     if (which == BUTTON_NEUTRAL) {
-                        ImapNotes3.savePreferenceColor(DLG_PREF_EDITOR_TXT_COLOR, getResources().getColor(R.color.EditorTxtColor));
+                        ImapNotes3.savePreferenceColor(DLG_PREF_EDITOR_TXT_COLOR, ContextCompat.getColor(requireContext(), R.color.EditorTxtColor));
                     }
                     return true;
                 }

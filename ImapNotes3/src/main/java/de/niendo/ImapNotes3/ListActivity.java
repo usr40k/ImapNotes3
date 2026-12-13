@@ -25,6 +25,7 @@
 
 package de.niendo.ImapNotes3;
 
+import androidx.core.content.ContextCompat;
 import android.accounts.Account;
 import android.accounts.AccountManager;
 import android.accounts.OnAccountsUpdateListener;
@@ -34,6 +35,7 @@ import android.content.ActivityNotFoundException;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
+import android.os.Build;
 import android.content.SharedPreferences;
 import android.database.ContentObserver;
 import android.graphics.drawable.ColorDrawable;
@@ -75,7 +77,6 @@ import de.niendo.ImapNotes3.Miscs.ZipUtils;
 import de.niendo.ImapNotes3.Sync.SyncUtils;
 import eltos.simpledialogfragment.SimpleDialog;
 import eltos.simpledialogfragment.list.SimpleListDialog;
-import org.woheller69.freeDroidWarn.FreeDroidWarn;
 
 import org.apache.commons.io.FileUtils;
 import org.jsoup.Jsoup;
@@ -241,7 +242,7 @@ public class ListActivity extends AppCompatActivity implements BackupRestore.INo
         getSupportActionBar().setDisplayHomeAsUpEnabled(false);
         getSupportActionBar().setHomeButtonEnabled(false);
         getSupportActionBar().setElevation(0); // or other
-        getSupportActionBar().setBackgroundDrawable(new ColorDrawable(getColor(R.color.ActionBgColor)));
+        getSupportActionBar().setBackgroundDrawable(new ColorDrawable(ContextCompat.getColor(this, R.color.ActionBgColor)));
 
         this.accountSpinner = findViewById(R.id.accountSpinner);
         ListActivity.accountList = new ArrayList<>();
@@ -350,7 +351,6 @@ public class ListActivity extends AppCompatActivity implements BackupRestore.INo
         };
         getContentResolver().registerContentObserver(Uri.parse("content://" + BuildConfig.APPLICATION_ID + "/"), false, mObserver);
 
-        FreeDroidWarn.showWarningOnUpgrade(this, BuildConfig.VERSION_CODE);
     }
 
     void handleSendMultipleImages(Intent intent) {
@@ -718,7 +718,8 @@ public class ListActivity extends AppCompatActivity implements BackupRestore.INo
         if (!ZipUtils.checkPermissionStorage(context)) {
             ZipUtils.requestPermission(this);
         } else {
-            Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+            Intent intent = new Intent(Build.VERSION.SDK_INT >= 19
+                    ? Intent.ACTION_OPEN_DOCUMENT : Intent.ACTION_GET_CONTENT);
             intent.setType("application/zip");
             intent.addCategory(Intent.CATEGORY_OPENABLE);
 

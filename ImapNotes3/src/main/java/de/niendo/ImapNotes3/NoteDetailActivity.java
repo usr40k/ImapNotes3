@@ -24,6 +24,8 @@
 
 package de.niendo.ImapNotes3;
 
+import androidx.core.text.HtmlCompat;
+import androidx.core.content.ContextCompat;
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
@@ -50,7 +52,7 @@ import androidx.core.content.FileProvider;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
-import java.nio.charset.StandardCharsets;
+import java.nio.charset.Charset;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
@@ -129,7 +131,7 @@ public class NoteDetailActivity extends AppCompatActivity implements AdapterView
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setHomeButtonEnabled(true);
         getSupportActionBar().setElevation(0); // or other
-        getSupportActionBar().setBackgroundDrawable(new ColorDrawable(getColor(R.color.ActionBgColor)));
+        getSupportActionBar().setBackgroundDrawable(new ColorDrawable(ContextCompat.getColor(this, R.color.ActionBgColor)));
         editText = findViewById(R.id.bodyView);
 
         Intent intent = getIntent();
@@ -382,7 +384,7 @@ public class NoteDetailActivity extends AppCompatActivity implements AdapterView
                 SimpleColorDialog.build()
                         .colors(this, pallet)
                         .title(getString(R.string.selectTextColor))
-                        .colorPreset(ImapNotes3.loadPreferenceColor("EditorTxtColor", getColor(R.color.EditorTxtColor)))
+                        .colorPreset(ImapNotes3.loadPreferenceColor("EditorTxtColor", ContextCompat.getColor(this, R.color.EditorTxtColor)))
                         .setupColorWheelAlpha(false)
                         .allowCustom(true)
                         .neg(R.string.cancel)
@@ -393,7 +395,7 @@ public class NoteDetailActivity extends AppCompatActivity implements AdapterView
             case R.id.action_bg_color: {
                 int mybgColor;
                 if (bgColor.equals("none")) {
-                    mybgColor = ImapNotes3.loadPreferenceColor("EditorBgColorDefault", getColor(R.color.EditorBgColorDefault));
+                    mybgColor = ImapNotes3.loadPreferenceColor("EditorBgColorDefault", ContextCompat.getColor(this, R.color.EditorBgColorDefault));
                 } else {
                     mybgColor = Utilities.getColorByName(bgColor, getApplicationContext());
                 }
@@ -692,10 +694,10 @@ public class NoteDetailActivity extends AppCompatActivity implements AdapterView
     // realColor is misnamed.  It is the ID of the radio button widget that chooses the background
     // colour.
     private void ResetColors() {
-        editText.setEditorFontColor(ImapNotes3.loadPreferenceColor("EditorTxtColor", getColor(R.color.EditorTxtColor)));
+        editText.setEditorFontColor(ImapNotes3.loadPreferenceColor("EditorTxtColor", ContextCompat.getColor(this, R.color.EditorTxtColor)));
         int mybgColor;
         if (bgColor.equals("none")) {
-            mybgColor = ImapNotes3.loadPreferenceColor("EditorBgColorDefault", getColor(R.color.EditorBgColorDefault));
+            mybgColor = ImapNotes3.loadPreferenceColor("EditorBgColorDefault", ContextCompat.getColor(this, R.color.EditorBgColorDefault));
         } else {
             mybgColor = Utilities.getColorByName(bgColor, getApplicationContext());
         }
@@ -933,7 +935,7 @@ public class NoteDetailActivity extends AppCompatActivity implements AdapterView
         Log.d(TAG, "Share");
         editText.setOnJSDataListener(value -> {
             Intent sendIntent = new Intent();
-            Spanned html = Html.fromHtml(value, Html.FROM_HTML_MODE_COMPACT);
+            Spanned html = HtmlCompat.fromHtml(value, HtmlCompat.FROM_HTML_MODE_COMPACT);
             String[] tok = html.toString().split("\n", 2);
             String title = tok[0];
 
@@ -946,7 +948,7 @@ public class NoteDetailActivity extends AppCompatActivity implements AdapterView
             File outfile = new File(directory, title.replaceAll("[#:/]", "") + ".html");
             Log.v(TAG, "Share Note: " + outfile);
             try (OutputStream str = new FileOutputStream(outfile)) {
-                str.write(value.getBytes(StandardCharsets.UTF_8));
+                str.write(value.getBytes(Charset.forName("UTF-8")));
             } catch (Exception e) {
                 ImapNotes3.ShowMessage(R.string.share_file_error + e.getLocalizedMessage(), editText, 2);
                 Log.e(TAG, "write failed", e);

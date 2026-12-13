@@ -19,6 +19,7 @@
 
 package de.niendo.ImapNotes3.Miscs;
 
+import androidx.core.text.HtmlCompat;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.os.Bundle;
@@ -88,7 +89,7 @@ public class AboutDialogFragment extends DialogFragment {
 
         builder.setTitle(R.string.about)
                 .setIcon(R.mipmap.ic_launcher)
-                .setMessage(Html.fromHtml(about, Html.FROM_HTML_MODE_LEGACY))
+                .setMessage(HtmlCompat.fromHtml(about, HtmlCompat.FROM_HTML_MODE_LEGACY))
                 .setPositiveButton(getString(R.string.ok), (dialog, id) -> dialog.dismiss());
         AlertDialog dialog = builder.create();
 

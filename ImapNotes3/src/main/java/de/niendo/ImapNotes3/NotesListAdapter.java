@@ -19,6 +19,7 @@
 
 package de.niendo.ImapNotes3;
 
+import androidx.core.content.ContextCompat;
 import android.content.Context;
 import android.net.Uri;
 
@@ -362,8 +363,8 @@ public class NotesListAdapter extends BaseAdapter implements Filterable {
         final int[] to = mTo;
         final int count = to.length;
 
-        int txtColor = ImapNotes3.loadPreferenceColor("EditorTxtColor", mContext.getColor(R.color.EditorTxtColor));
-        int bgColorDefault = ImapNotes3.loadPreferenceColor("EditorBgColorDefault", mContext.getColor(R.color.EditorBgColorDefault));
+        int txtColor = ImapNotes3.loadPreferenceColor("EditorTxtColor", ContextCompat.getColor(mContext, R.color.EditorTxtColor));
+        int bgColorDefault = ImapNotes3.loadPreferenceColor("EditorBgColorDefault", ContextCompat.getColor(mContext, R.color.EditorBgColorDefault));
         for (int i = 0; i < count; i++) {
             final View v = view.findViewById(to[i]);
             if (v != null) {

@@ -3,10 +3,12 @@ apply plugin: 'com.android.application'
 android {
     signingConfigs {
         release {
-            storeFile file('../keystore.jks')
-            storePassword 'ImapNotes2'
-            keyAlias 'ImapNotes'
-            keyPassword 'ImapNotes'
+            // Falls back to the local debug key when no release keystore is present.
+            def ks = file('../keystore.jks')
+            storeFile ks.exists() ? ks : file("${System.getProperty('user.home')}/.android/debug.keystore")
+            storePassword ks.exists() ? 'ImapNotes2' : 'android'
+            keyAlias ks.exists() ? 'ImapNotes' : 'androiddebugkey'
+            keyPassword ks.exists() ? 'ImapNotes' : 'android'
         }
     }
 
@@ -17,7 +19,8 @@ android {
     defaultConfig {
         applicationId "de.niendo.ImapNotes3"
         targetSdkVersion 35
-        minSdkVersion 25
+        minSdkVersion 16
+        multiDexEnabled true
         signingConfig signingConfigs.release
         buildConfigField 'String', 'APPLICATION_NAME', '"ImapNotes3"'
     }
@@ -61,6 +64,7 @@ android {
     }
 
     compileOptions {
+        coreLibraryDesugaringEnabled true
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
@@ -86,19 +90,20 @@ android {
 }
 
 dependencies {
-    //implementation 'com.google.android.gms:play-services-auth:21.5.0'
-    implementation 'com.google.android.material:material:1.14.0'
-    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.2.0'
-    implementation 'androidx.appcompat:appcompat:1.8.0'
+    // Versions are pinned to the last releases that still support API 16.
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+    implementation 'androidx.multidex:multidex:2.0.1'
+    implementation 'org.conscrypt:conscrypt-android:2.5.2'
+    implementation 'com.google.android.material:material:1.9.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'androidx.preference:preference:1.2.1'
     implementation 'com.sun.mail:android-mail:1.6.8'
     implementation 'com.sun.mail:android-activation:1.6.8'
-    implementation 'commons-io:commons-io:2.22.0'
-    implementation 'com.github.niendo1:richeditor-android:3.0.4'
+    implementation 'commons-io:commons-io:2.11.0'
     implementation 'org.jetbrains:annotations:26.1.0'
-    implementation 'org.jsoup:jsoup:1.23.1'
-    implementation 'io.github.eltos:simpledialogfragments:3.10'
-    implementation 'com.github.woheller69:FreeDroidWarn:V1.+'
+    implementation 'org.jsoup:jsoup:1.15.4'
+    implementation 'io.github.eltos:simpledialogfragments:3.8.4'
 }
 
 // ToDo

@@ -21,6 +21,7 @@
 
 package de.niendo.ImapNotes3;
 
+import androidx.core.content.ContextCompat;
 import static android.os.Environment.DIRECTORY_DOCUMENTS;
 
 import android.app.Application;
@@ -148,9 +149,9 @@ public class ImapNotes3 extends Application {
 
         snackbar
                 .getView()
-                .setBackgroundColor(mContext.getColor(R.color.ShareActionBgColor));
-        snackbar.setTextColor(mContext.getColor(R.color.ShareActionTxtColor));
-        snackbar.setActionTextColor(mContext.getColor(R.color.ShareActionTxtColor));
+                .setBackgroundColor(ContextCompat.getColor(mContext, R.color.ShareActionBgColor));
+        snackbar.setTextColor(ContextCompat.getColor(mContext, R.color.ShareActionTxtColor));
+        snackbar.setActionTextColor(ContextCompat.getColor(mContext, R.color.ShareActionTxtColor));
         snackbar.show();
         return snackbar;
     }
@@ -169,9 +170,9 @@ public class ImapNotes3 extends Application {
                 Snackbar.make(view, message, durationSeconds * 1000);
         snackbar
                 .getView()
-                .setBackgroundColor(mContext.getColor(R.color.ShareActionBgColor));
-        snackbar.setTextColor(mContext.getColor(R.color.ShareActionTxtColor));
-        snackbar.setActionTextColor(mContext.getColor(R.color.ShareActionTxtColor));
+                .setBackgroundColor(ContextCompat.getColor(mContext, R.color.ShareActionBgColor));
+        snackbar.setTextColor(ContextCompat.getColor(mContext, R.color.ShareActionTxtColor));
+        snackbar.setActionTextColor(ContextCompat.getColor(mContext, R.color.ShareActionTxtColor));
 
         snackbar.show();
     }

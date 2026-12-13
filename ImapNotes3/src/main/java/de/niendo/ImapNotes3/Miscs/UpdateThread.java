@@ -21,6 +21,7 @@
  */
 package de.niendo.ImapNotes3.Miscs;
 
+import androidx.core.text.HtmlCompat;
 import android.accounts.Account;
 import android.content.Context;
 import android.net.Uri;
@@ -168,7 +169,7 @@ typesafe.  Make them final to prevent accidental reuse.
                 String oldSuid = suid;
                 storedNotes.SetSaveState(suid, OneNote.SAVE_STATE_SAVING, accountName);
                 // Use the first line as the tile
-                String[] tok = Html.fromHtml(noteBody, Html.FROM_HTML_MODE_LEGACY).toString().split("\n", 2);
+                String[] tok = HtmlCompat.fromHtml(noteBody, HtmlCompat.FROM_HTML_MODE_LEGACY).toString().split("\n", 2);
                 String title = tok[0];
                 //"<html><head></head><body>" + noteBody + "</body></html>";
 

@@ -87,7 +87,11 @@ public class AccountConfigurationActivity extends AccountAuthenticatorActivity i
         @Override
         public void onClick(View v) {
             // Click on Remove Button
+            if (android.os.Build.VERSION.SDK_INT >= 22) {
             accountManager.removeAccount(myAccount, null, null, null);
+        } else {
+            accountManager.removeAccount(myAccount, null, null);
+        }
             ImapNotes3.ShowMessage(R.string.account_removed, accountnameTextView, 3);
             Intent intent = new Intent();
             intent.putExtra(ListActivity.EDIT_ITEM_ACCOUNTNAME, GetTextViewText(accountnameTextView));
