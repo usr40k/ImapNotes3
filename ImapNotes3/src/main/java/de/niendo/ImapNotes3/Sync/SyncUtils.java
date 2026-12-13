@@ -261,6 +261,10 @@ public class SyncUtils {
         MailSSLSocketFactory sf;
         try {
             sf = new MailSSLSocketFactory();
+            // "accept all" keeps the factory's own trust manager, which implements that option
+            if (!security.acceptcrt && Tls.trustManagers() != null) {
+                sf.setTrustManagers(Tls.trustManagers());
+            }
         } catch (GeneralSecurityException e) {
             Log.e(TAG, "MailSSLSocketFactory failed: ", e);
             return new ImapNotesResult(ImapNotesResult.ResultCodeCantConnect,
@@ -279,9 +283,6 @@ public class SyncUtils {
                 props.put("mail.imap.starttls.enable", "true");
             }
         } else if (security != Security.None) {
-            if (Tls.trustManagers() != null) {
-                sf.setTrustManagers(Tls.trustManagers());
-            }
             props.put(String.format("mail.%s.ssl.checkserveridentity", proto), "true");
             if (proto.equals("imap")) {
                 props.put("mail.imap.ssl.socketFactory", sf);
