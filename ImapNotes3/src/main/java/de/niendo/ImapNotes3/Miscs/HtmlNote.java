@@ -20,6 +20,7 @@
 
 package de.niendo.ImapNotes3.Miscs;
 
+import androidx.core.text.HtmlCompat;
 import android.text.Html;
 import android.text.Spannable;
 import android.text.SpannableString;
@@ -151,7 +152,7 @@ public class HtmlNote {
                 if (contentType.match("text/plain")) {
                     stringres = (String) message.getContent();
                     Spannable text = new SpannableString(stringres);
-                    stringres = Html.toHtml(text, Html.TO_HTML_PARAGRAPH_LINES_CONSECUTIVE);
+                    stringres = HtmlCompat.toHtml(text, HtmlCompat.TO_HTML_PARAGRAPH_LINES_CONSECUTIVE);
                     stringres = stringres.replaceFirst("<p dir=\"ltr\">", "");
                 }
             }
@@ -192,7 +193,7 @@ public class HtmlNote {
         String result = "";
         if (bodyPart.isMimeType("text/plain")) {
             Spannable text = new SpannableString((String) bodyPart.getContent());
-            result = Html.toHtml(text, Html.TO_HTML_PARAGRAPH_LINES_CONSECUTIVE);
+            result = HtmlCompat.toHtml(text, HtmlCompat.TO_HTML_PARAGRAPH_LINES_CONSECUTIVE);
             result = result.replaceFirst("<p dir=\"ltr\">", "");
         } else if (bodyPart.isMimeType("text/html")) {
             result = (String) bodyPart.getContent();

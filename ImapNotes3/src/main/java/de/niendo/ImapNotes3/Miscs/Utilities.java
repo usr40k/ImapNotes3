@@ -21,6 +21,7 @@
  */
 package de.niendo.ImapNotes3.Miscs;
 
+import androidx.core.content.ContextCompat;
 import android.content.Context;
 import android.database.Cursor;
 import android.net.Uri;
@@ -87,7 +88,7 @@ public final class Utilities {
         if (name.contains("#")) {
             return (Integer.parseInt(name.replace(" ", "").replace("#", ""), 16));
         }
-        return context.getResources().getColor(getColorIdByName(name), context.getTheme());
+        return ContextCompat.getColor(context, getColorIdByName(name));
     }
 
     public static String getValueFromJSON(String text, String key) {

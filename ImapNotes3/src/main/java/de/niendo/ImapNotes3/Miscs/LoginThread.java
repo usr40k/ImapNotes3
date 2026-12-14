@@ -25,6 +25,7 @@ import android.accounts.Account;
 import android.accounts.AccountManager;
 import android.content.ContentResolver;
 import android.content.SyncRequest;
+import android.os.Build;
 import android.net.TrafficStats;
 import android.os.AsyncTask;
 import android.os.Bundle;
@@ -106,12 +107,19 @@ public class LoginThread extends AsyncTask<Void, Void, Result<String>> {
             ContentResolver.setIsSyncable(account, AccountConfigurationActivity.AUTHORITY, 1);
             ContentResolver.setSyncAutomatically(account, AccountConfigurationActivity.AUTHORITY, true);
             // we can enable inexact timers in our periodic sync
-            SyncRequest request = new SyncRequest.Builder().syncPeriodic(ImapNotesAccount.syncInterval.time * 60L, ImapNotesAccount.syncInterval.time * 60L)
-                    .setSyncAdapter(account, AccountConfigurationActivity.AUTHORITY).setExtras(new Bundle()).build();
-            if (ImapNotesAccount.syncInterval.time > 0) {
-                ContentResolver.requestSync(request);
+            long period = ImapNotesAccount.syncInterval.time * 60L;
+            if (Build.VERSION.SDK_INT >= 21) {
+                SyncRequest request = new SyncRequest.Builder().syncPeriodic(period, period)
+                        .setSyncAdapter(account, AccountConfigurationActivity.AUTHORITY).setExtras(new Bundle()).build();
+                if (period > 0) {
+                    ContentResolver.requestSync(request);
+                } else {
+                    ContentResolver.cancelSync(request);
+                }
+            } else if (period > 0) {
+                ContentResolver.addPeriodicSync(account, AccountConfigurationActivity.AUTHORITY, new Bundle(), period);
             } else {
-                ContentResolver.cancelSync(request);
+                ContentResolver.removePeriodicSync(account, AccountConfigurationActivity.AUTHORITY, new Bundle());
             }
             return new Result<>(accountConfigurationActivity.getString(resultTxtId), true);
         } catch (Exception e) {

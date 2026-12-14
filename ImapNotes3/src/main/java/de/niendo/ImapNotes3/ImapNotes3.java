@@ -22,8 +22,6 @@
 package de.niendo.ImapNotes3;
 
 import androidx.core.content.ContextCompat;
-import static android.os.Environment.DIRECTORY_DOCUMENTS;
-
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -193,6 +191,6 @@ public class ImapNotes3 extends MultiDexApplication {
     }
 
     public static File GetDocumentDir() {
-        return Environment.getExternalStoragePublicDirectory(DIRECTORY_DOCUMENTS);
+        return Environment.getExternalStoragePublicDirectory("Documents");
     }
 }
