@@ -612,7 +612,7 @@ public class ListActivity extends AppCompatActivity implements BackupRestore.INo
             return;
         }
 
-        if (action.equals(Intent.ACTION_SEND)) {
+        if (Intent.ACTION_SEND.equals(action)) {
             intentActionSend = (Intent) intent.clone();
             intentActionSend.setClass(this, NoteDetailActivity.class);
             intentActionSend.setFlags(0);
@@ -624,7 +624,7 @@ public class ListActivity extends AppCompatActivity implements BackupRestore.INo
                         startActivityForResult(intentActionSend, ListActivity.NEW_BUTTON);
                         setIntentAsProcessed();
                     });
-        } else if (action.equals(Intent.ACTION_SEND_MULTIPLE)) {
+        } else if (Intent.ACTION_SEND_MULTIPLE.equals(action)) {
             if (intent.getType().equals("message/rfc822")) {
                 Intent finalIntent = intent;
                 ImapNotes3.ShowAction(listview, R.string.insert_as_new_note, R.string.ok, 0,
