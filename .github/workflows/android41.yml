@@ -30,6 +30,12 @@ jobs:
         with:
           name: ImapNotes3-android41
           path: ImapNotes3/build/outputs/apk/debug/*.apk
+      # Lint only sees this app's code; this scans the finished APK, libraries included.
+      - name: Report java.* references that Android 4.1 lacks
+        run: |
+          "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager "platforms;android-16" >/dev/null
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"/dexdump -d ImapNotes3/build/outputs/apk/debug/*.apk |
+            python3 tools/check_api16.py "$ANDROID_HOME"/platforms/android-16/android.jar
       - name: Check for calls newer than API 16
         run: ./gradlew lintDebug || { cat ImapNotes3/lint.txt; exit 1; }
       - if: always()
