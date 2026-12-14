@@ -87,7 +87,7 @@ public class ImapNotes3 extends MultiDexApplication {
             new Thread.UncaughtExceptionHandler() {
                 @Override
                 public void uncaughtException(Thread thread, Throwable e) {
-                    //FIXME - do something usefull
+                    Log.e(TAG, "Uncaught exception", e);
                     SharedPreferences.Editor preferences = mContext.getSharedPreferences(SettingsActivity.MAIN_PREFERENCE_NAME, MODE_PRIVATE).edit();
                     preferences.putString("uncaughtException", Log.getStackTraceString(e));
                     preferences.apply();
