@@ -9,7 +9,7 @@ import androidx.test.runner.AndroidJUnitRunner;
 public class MultiDexRunner extends AndroidJUnitRunner {
     @Override
     public void onCreate(Bundle arguments) {
-        MultiDex.install(getTargetContext());
+        MultiDex.installInstrumentation(getContext(), getTargetContext());
         super.onCreate(arguments);
     }
 }
