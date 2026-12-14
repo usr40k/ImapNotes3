@@ -21,7 +21,7 @@ android {
         targetSdkVersion 35
         minSdkVersion 16
         multiDexEnabled true
-        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        testInstrumentationRunner 'de.niendo.ImapNotes3.MultiDexRunner'
         buildConfigField 'String', 'APPLICATION_NAME', '"ImapNotes3"'
     }
     buildTypes {
